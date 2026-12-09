@@ -9,24 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* =========================================================
-         PERSONALIZACIÓN DE FONDO:
-         Cuando tengas tu fondo listo, reemplaza 'none' por:
-         url('tu-fondo.jpg')
-         ========================================================= */
-      --custom-bg-image: none;
       --bg-base: #FFFFFF;
-
       --ink-primary: #0F172A;
-      --ink-secondary: #475569;
+      --ink-secondary: #334155;
       --ink-muted: #64748B;
       --accent-blue: #2563EB;
-      --accent-indigo: #4F46E5;
+      --accent-violet: #7C3AED;
       --accent-emerald: #059669;
-      --accent-amber: #D97706;
-      --card-bg: rgba(255, 255, 255, 0.86);
-      --card-border: rgba(15, 23, 42, 0.09);
-      --card-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     * {
@@ -42,7 +34,7 @@
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
-      background-color: #F1F5F9;
+      background-color: #E2E8F0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -50,7 +42,7 @@
       color: var(--ink-primary);
     }
 
-    /* LIENZO BASE 900x1700 PX RESPONSIVO EN UNA SOLA PANTALLA */
+    /* ================= LIENZO BASE 900x1700 PX (ZERO SCROLL) ================= */
     .canvas-shell {
       position: relative;
       height: 100dvh;
@@ -59,31 +51,54 @@
       width: auto;
       max-width: 100vw;
       background-color: var(--bg-base);
-      background-image: var(--custom-bg-image);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.22);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(12px, 2.1vh, 26px) clamp(14px, 3.2vw, 28px);
+      padding: clamp(12px, 2vh, 24px) clamp(14px, 3vw, 26px);
       overflow: hidden;
+      isolation: isolate;
     }
 
-    /* ================= ZONA SUPERIOR: HEADER ================= */
+    /* VIDEO DE FONDO EN BUCLE (fondo1.mp4, fondo2.mp4...) */
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    .bg-video.loaded {
+      opacity: 1;
+    }
+
+    /* Velo sutil de contraste sobre el video para lectura impecable */
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0.28) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ================= 1. ENCABEZADO SUPERIOR ================= */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: clamp(8px, 1.3vh, 16px) clamp(12px, 2.4vw, 20px);
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--card-border);
+      gap: 8px;
+      padding: clamp(9px, 1.4vh, 15px) clamp(12px, 2.2vw, 18px);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
       border-radius: 18px;
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--glass-shadow);
       flex-shrink: 0;
     }
 
@@ -95,8 +110,8 @@
     }
 
     .monogram-3d {
-      width: clamp(36px, 4.8vh, 46px);
-      height: clamp(36px, 4.8vh, 46px);
+      width: clamp(36px, 4.6vh, 46px);
+      height: clamp(36px, 4.6vh, 46px);
       border-radius: 13px;
       background: linear-gradient(145deg, #1E293B, #0F172A);
       color: #FFFFFF;
@@ -104,9 +119,9 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: clamp(13px, 1.8vh, 17px);
+      font-size: clamp(13px, 1.75vh, 17px);
       letter-spacing: -0.04em;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22), inset 0 1px 1px rgba(255,255,255,0.25);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24), inset 0 1px 1px rgba(255,255,255,0.25);
       flex-shrink: 0;
       position: relative;
     }
@@ -130,7 +145,7 @@
     }
 
     .brand-text h1 {
-      font-size: clamp(13px, 1.85vh, 18px);
+      font-size: clamp(13px, 1.8vh, 17.5px);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.02em;
@@ -141,262 +156,338 @@
     }
 
     .brand-text p {
-      font-size: clamp(9.5px, 1.25vh, 12px);
+      font-size: clamp(9.5px, 1.2vh, 11.5px);
       font-weight: 600;
       color: var(--ink-muted);
-      letter-spacing: 0.01em;
       margin-top: 2px;
     }
 
-    /* Selector Modo Abrir / Modo QR */
-    .mode-switch {
+    .header-actions {
       display: flex;
-      background: #F1F5F9;
-      padding: 3px;
-      border-radius: 12px;
-      border: 1px solid rgba(15, 23, 42, 0.06);
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    .mode-btn {
-      border: none;
-      background: transparent;
-      padding: clamp(5px, 0.8vh, 8px) clamp(8px, 1.6vw, 12px);
-      border-radius: 9px;
+    /* Botón discreto para alternar videos de fondo */
+    .bg-cycle-btn {
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      background: rgba(248, 250, 252, 0.9);
+      color: var(--ink-secondary);
+      height: clamp(32px, 4.1vh, 38px);
+      padding: 0 9px;
+      border-radius: 11px;
       font-family: inherit;
-      font-size: clamp(9.5px, 1.2vh, 11.5px);
+      font-size: clamp(9.5px, 1.15vh, 11px);
       font-weight: 700;
-      color: var(--ink-muted);
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 4px;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.2s ease;
     }
 
-    .mode-btn.active {
-      background: #FFFFFF;
-      color: var(--ink-primary);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    .bg-cycle-btn:active {
+      transform: scale(0.94);
     }
 
-    .mode-btn.active[data-mode="qr"] {
-      background: var(--accent-blue);
+    /* Botón Único QR Maestro */
+    .qr-master-btn {
+      border: none;
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
       color: #FFFFFF;
-    }
-
-    /* ================= ZONA CENTRAL: BOTONERA ================= */
-    .hub-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-      gap: clamp(6px, 1.1vh, 14px);
-      padding: clamp(6px, 1vh, 12px) 0;
-      min-height: 0;
-    }
-
-    .category-section {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(5px, 0.75vh, 9px);
-    }
-
-    .cat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 4px;
-    }
-
-    .cat-title {
-      font-size: clamp(9.5px, 1.2vh, 11.5px);
+      height: clamp(32px, 4.1vh, 38px);
+      padding: 0 clamp(10px, 1.8vw, 14px);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: clamp(10.5px, 1.3vh, 12.5px);
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-secondary);
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.32);
+      transition: transform 0.2s ease;
     }
 
-    .cat-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+    .qr-master-btn:active {
+      transform: scale(0.94);
     }
 
-    .cat-tag {
-      font-size: clamp(8.5px, 1.05vh, 10px);
-      font-weight: 600;
-      color: var(--ink-muted);
-      background: rgba(241, 245, 249, 0.85);
-      padding: 2px 7px;
-      border-radius: 99px;
-    }
-
-    /* Grillas */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(6px, 1.1vh, 11px);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(6px, 1.1vh, 11px);
-    }
-
-    /* Tarjeta Botón Moderna */
-    .app-btn {
+    /* ================= 2. CARRUSEL DE FOTOGRAFÍAS ================= */
+    .carousel-card {
       position: relative;
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: clamp(8px, 1.25vh, 14px) clamp(7px, 1.3vw, 12px);
+      width: 100%;
+      height: clamp(125px, 21vh, 230px);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      flex-shrink: 0;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F8FAFC, #F1F5F9);
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-placeholder {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      color: var(--ink-muted);
       text-align: center;
-      text-decoration: none;
+      padding: 16px;
+    }
+
+    .slide-placeholder span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .slide-badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.03em;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 5px 10px;
+      border-radius: 99px;
+    }
+
+    .c-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .c-dot.active {
+      width: 16px;
+      border-radius: 99px;
+      background: #FFFFFF;
+    }
+
+    /* ================= 3. BOTONERA MAESTRA (4 BOTONES LIMPIOS) ================= */
+    .main-menu-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(8px, 1.3vh, 14px);
+      min-height: 0;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .section-eyebrow span {
+      font-size: clamp(10px, 1.25vh, 12px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .master-btn {
+      position: relative;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: clamp(11px, 1.65vh, 18px) clamp(14px, 2.8vw, 22px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
       color: var(--ink-primary);
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--glass-shadow);
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
-    .app-btn:hover {
+    .master-btn:hover {
       transform: translateY(-2px);
-      border-color: rgba(37, 99, 235, 0.32);
-      box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.12);
+      border-color: rgba(37, 99, 235, 0.35);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.14);
     }
 
-    .app-btn:active {
-      transform: scale(0.95);
+    .master-btn:active {
+      transform: scale(0.97);
     }
 
-    /* Efecto Shimmer sutil en botones destacados */
-    .app-btn.shimmer::after {
+    /* Destello sutil Shimmer */
+    .master-btn.shimmer::after {
       content: "";
       position: absolute;
       top: 0;
       left: -120%;
-      width: 60%;
+      width: 55%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
-      transform: skewX(-20deg);
-      animation: shimmerSweep 5.5s infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      transform: skewX(-22deg);
+      animation: shimmerSweep 6s infinite;
       pointer-events: none;
     }
 
     @keyframes shimmerSweep {
-      0%, 75% { left: -120%; }
-      100% { left: 160%; }
+      0%, 78% { left: -120%; }
+      100% { left: 165%; }
     }
 
-    /* Ícono 3D sutil */
-    .icon-badge {
-      width: clamp(32px, 4.3vh, 42px);
-      height: clamp(32px, 4.3vh, 42px);
-      border-radius: 12px;
+    .m-btn-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(11px, 2.2vw, 16px);
+      min-width: 0;
+    }
+
+    .m-icon-3d {
+      width: clamp(42px, 5.4vh, 54px);
+      height: clamp(42px, 5.4vh, 54px);
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: clamp(4px, 0.7vh, 8px);
-      box-shadow: 0 5px 12px -2px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      flex-shrink: 0;
+      box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.75);
       transition: transform 0.25s ease;
     }
 
-    .app-btn:hover .icon-badge {
-      transform: scale(1.07) rotate(-2deg);
+    .master-btn:hover .m-icon-3d {
+      transform: scale(1.06) rotate(-2deg);
     }
 
-    .icon-badge svg {
-      width: clamp(17px, 2.3vh, 22px);
-      height: clamp(17px, 2.3vh, 22px);
+    .m-icon-3d svg {
+      width: clamp(20px, 2.7vh, 26px);
+      height: clamp(20px, 2.7vh, 26px);
       stroke-width: 2.1;
     }
 
-    /* Paletas de íconos */
-    .ic-blue   { background: linear-gradient(145deg, #EFF6FF, #DBEAFE); color: #1D4ED8; }
-    .ic-amber  { background: linear-gradient(145deg, #FFFBEB, #FEF3C7); color: #B45309; }
-    .ic-rose   { background: linear-gradient(145deg, #FFF1F2, #FFE4E6); color: #BE123C; }
-    .ic-violet { background: linear-gradient(145deg, #F5F3FF, #EDE9FE); color: #6D28D9; }
-    .ic-emerald{ background: linear-gradient(145deg, #ECFDF5, #D1FAE5); color: #047857; }
-    .ic-cyan   { background: linear-gradient(145deg, #ECFEFF, #CFFAFE); color: #0E7490; }
-    .ic-slate  { background: linear-gradient(145deg, #F8FAFC, #E2E8F0); color: #1E293B; }
-    .ic-fb     { background: linear-gradient(145deg, #1877F2, #0C5DC7); color: #FFFFFF; }
-    .ic-dark   { background: linear-gradient(145deg, #1E293B, #0F172A); color: #FFFFFF; }
+    .ic-sales   { background: linear-gradient(145deg, #EFF6FF, #DBEAFE); color: #1D4ED8; }
+    .ic-game    { background: linear-gradient(145deg, #F5F3FF, #EDE9FE); color: #6D28D9; }
+    .ic-safety  { background: linear-gradient(145deg, #ECFDF5, #D1FAE5); color: #047857; }
+    .ic-brand   { background: linear-gradient(145deg, #1E293B, #0F172A); color: #FFFFFF; }
 
-    .btn-label {
-      font-size: clamp(10.5px, 1.4vh, 13px);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
+    .m-info {
+      min-width: 0;
+    }
+
+    .m-title {
+      font-size: clamp(13px, 1.75vh, 17px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
       color: var(--ink-primary);
     }
 
-    .btn-sub {
-      font-size: clamp(8.5px, 1.05vh, 10.5px);
+    .m-desc {
+      font-size: clamp(10.5px, 1.3vh, 12.5px);
       font-weight: 500;
       color: var(--ink-muted);
       margin-top: 2px;
-      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Botones horizontales para fila de 2 */
-    .app-btn.horizontal {
-      flex-direction: row;
-      justify-content: flex-start;
-      text-align: left;
-      gap: 10px;
-      padding: clamp(8px, 1.2vh, 13px) clamp(10px, 1.8vw, 15px);
-    }
-
-    .app-btn.horizontal .icon-badge {
-      margin-bottom: 0;
+    .m-btn-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    /* Mano táctil pulsante obligatoria */
+    .count-pill {
+      font-size: clamp(10px, 1.2vh, 11.5px);
+      font-weight: 800;
+      color: var(--ink-secondary);
+      background: rgba(241, 245, 249, 0.95);
+      padding: 4px 9px;
+      border-radius: 99px;
+    }
+
+    /* Mano táctil pulsante */
     .touch-hand {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 15px;
-      height: 15px;
-      color: var(--ink-muted);
-      opacity: 0.55;
-      animation: tapHint 2.6s ease-in-out infinite;
-      pointer-events: none;
+      width: 18px;
+      height: 18px;
+      color: var(--accent-blue);
+      animation: tapHint 2.4s ease-in-out infinite;
     }
 
     @keyframes tapHint {
-      0%, 100% { transform: scale(1) translateY(0); opacity: 0.45; }
-      50% { transform: scale(0.88) translateY(1.5px); opacity: 0.9; color: var(--accent-blue); }
+      0%, 100% { transform: scale(1) translateY(0); opacity: 0.55; }
+      50% { transform: scale(0.86) translateY(2px); opacity: 1; }
     }
 
-    /* Indicador visual cuando Modo QR está activo */
-    .canvas-shell.qr-active .app-btn {
-      border-color: rgba(37, 99, 235, 0.35);
-      background: rgba(239, 246, 255, 0.88);
-    }
-
-    /* ================= ZONA INFERIOR: FOOTER FIJO ================= */
+    /* ================= 4. FOOTER FIJO INFERIOR ================= */
     .footer-fixed {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: clamp(9px, 1.4vh, 15px) clamp(12px, 2.4vw, 20px);
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      padding: clamp(9px, 1.4vh, 15px) clamp(12px, 2.2vw, 18px);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: #FFFFFF;
       border-radius: 18px;
       box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
@@ -406,15 +497,14 @@
     .location-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       text-decoration: none;
       color: #FFFFFF;
-      cursor: pointer;
     }
 
     .pin-box {
-      width: clamp(30px, 4vh, 38px);
-      height: clamp(30px, 4vh, 38px);
+      width: clamp(32px, 4.1vh, 40px);
+      height: clamp(32px, 4.1vh, 40px);
       border-radius: 11px;
       background: rgba(255, 255, 255, 0.12);
       display: flex;
@@ -439,7 +529,7 @@
     }
 
     .loc-info strong {
-      font-size: clamp(11.5px, 1.5vh, 14px);
+      font-size: clamp(12px, 1.55vh, 14.5px);
       font-weight: 700;
       color: #FFFFFF;
     }
@@ -456,25 +546,25 @@
       font-size: clamp(11px, 1.45vh, 13.5px);
       font-weight: 700;
       box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
     .wa-cta:active {
       transform: scale(0.95);
     }
 
-    /* ================= MODALES (QR EXPRESS Y PORTAFOLIO) ================= */
+    /* ================= MODALES INTERACTIVOS ================= */
     .modal-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 22px;
-      z-index: 50;
+      padding: 18px;
+      z-index: 60;
       animation: fadeIn 0.2s ease;
     }
 
@@ -489,14 +579,19 @@
 
     .modal-card {
       width: 100%;
-      max-width: 360px;
+      max-width: 390px;
       background: #FFFFFF;
       border-radius: 24px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+      padding: 22px 18px;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.38);
       border: 1px solid rgba(15, 23, 42, 0.08);
       position: relative;
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px) scale(0.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
     }
 
     .modal-close {
@@ -510,75 +605,135 @@
       background: #F1F5F9;
       color: var(--ink-primary);
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
     }
 
-    .qr-frame {
-      width: 190px;
-      height: 190px;
+    .modal-header {
+      padding-right: 34px;
+      margin-bottom: 14px;
+    }
+
+    .modal-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-top: 2px;
+    }
+
+    .sub-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sub-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      text-decoration: none;
+      color: var(--ink-primary);
+      transition: all 0.2s ease;
+    }
+
+    .sub-link-item:hover {
+      background: #EFF6FF;
+      border-color: rgba(37, 99, 235, 0.3);
+      transform: translateX(3px);
+    }
+
+    .sub-link-item strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .sub-link-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .arrow-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      flex-shrink: 0;
+    }
+
+    /* QR Frame */
+    .qr-box {
+      width: 220px;
+      height: 220px;
       margin: 14px auto;
       padding: 12px;
       background: #FFFFFF;
-      border-radius: 18px;
+      border-radius: 20px;
       border: 2px solid #E2E8F0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .qr-frame img {
+    .qr-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
 
-    .modal-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: #0F172A;
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      border: none;
-      cursor: pointer;
-    }
-
-    .portfolio-chips {
+    .chips-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin: 12px 0;
+      gap: 5px;
+      margin: 10px 0 14px;
     }
 
-    .p-chip {
-      font-size: 11px;
+    .chip {
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 99px;
       background: #F1F5F9;
-      color: #1E293B;
+      color: #334155;
     }
   </style>
 </head>
 <body>
 
-  <main class="canvas-shell" id="canvasShell">
-    
-    <!-- ================= ENCABEZADO ================= -->
+  <main class="canvas-shell">
+
+    <!-- VIDEO DE FONDO DINÁMICO (fondo1.mp4, fondo2.mp4...) -->
+    <video id="bgVideo" class="bg-video" autoplay loop muted playsinline></video>
+    <div class="bg-overlay"></div>
+
+    <!-- ================= 1. ENCABEZADO ================= -->
     <header class="header">
       <div class="brand-block">
         <div class="monogram-3d">
           LS
-          <span class="nfc-dot" title="NFC Activo"></span>
+          <span class="nfc-dot" title="Portafolio NFC Activo"></span>
         </div>
         <div class="brand-text">
           <h1>Leonardo Sepúlveda</h1>
@@ -586,204 +741,108 @@
         </div>
       </div>
 
-      <div class="mode-switch" role="group" aria-label="Modo de presentación">
-        <button class="mode-btn active" data-mode="open" onclick="setMode('open')">
-          Abrir
+      <div class="header-actions">
+        <button type="button" class="bg-cycle-btn" id="btnCycleBg" title="Cambiar video de fondo">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span id="bgLabel">Fondo 1</span>
         </button>
-        <button class="mode-btn" data-mode="qr" onclick="setMode('qr')">
-          QR Cliente
+
+        <button type="button" class="qr-master-btn" onclick="openModal('modalQr')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/>
+          </svg>
+          QR
         </button>
       </div>
     </header>
 
-    <!-- ================= BOTONERA POR SOLUCIONES ================= -->
-    <div class="hub-body">
+    <!-- ================= 2. CARRUSEL DE FOTOGRAFÍAS ================= -->
+    <section class="carousel-card" id="photoCarousel" aria-label="Galería de proyectos">
+      <div class="carousel-track" id="carouselTrack"></div>
+      <span class="slide-badge">Proyectos Reales</span>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
 
-      <!-- BLOQUE 1: VENTAS, RESERVAS Y SERVICIOS -->
-      <section class="category-section">
-        <div class="cat-header">
-          <span class="cat-title"><span class="cat-dot" style="background:#2563EB"></span>Ventas, Reservas y Servicios</span>
-          <span class="cat-tag">Comercial</span>
+    <!-- ================= 3. BOTONERA MAESTRA (4 BOTONES) ================= -->
+    <div class="main-menu-area">
+      <div class="section-eyebrow">
+        <span>Ejemplos de Botoneras &amp; Menús</span>
+      </div>
+
+      <!-- BOTÓN 1: VENTAS, RESERVAS Y SERVICIOS -->
+      <button type="button" class="master-btn shimmer" onclick="openModal('modalSales')">
+        <div class="m-btn-left">
+          <div class="m-icon-3d ic-sales">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </div>
+          <div class="m-info">
+            <div class="m-title">Ventas, Reservas y Servicios</div>
+            <div class="m-desc">Carritos WhatsApp, cartas y agenda de horas</div>
+          </div>
         </div>
-        <div class="grid-3">
-          <a class="app-btn shimmer" href="https://menu-lab.github.io/turcomania3d/" target="_blank" data-title="Turcomania 3D" data-desc="Catálogo con carrito directo a WhatsApp">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-            </div>
-            <span class="btn-label">Turcomania</span>
-            <span class="btn-sub">Carrito WhatsApp</span>
-          </a>
-
-          <a class="app-btn" href="https://qr-store.github.io/guu/" target="_blank" data-title="Guu Ramen" data-desc="Carta gastronómica digital interactiva">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62"/></svg>
-            </div>
-            <span class="btn-label">Guu Ramen</span>
-            <span class="btn-sub">Menú Restaurante</span>
-          </a>
-
-          <a class="app-btn" href="https://menu-lab.github.io/vyp/" target="_blank" data-title="VYP Abogados" data-desc="Agendamiento de entrevistas y asesoría">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-slate">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-            </div>
-            <span class="btn-label">VYP Abogados</span>
-            <span class="btn-sub">Agenda Entrevista</span>
-          </a>
+        <div class="m-btn-right">
+          <span class="count-pill">5 demos</span>
+          <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
         </div>
+      </button>
 
-        <div class="grid-2">
-          <a class="app-btn horizontal" href="https://menu-lab.github.io/espaciob/" target="_blank" data-title="Espacio B" data-desc="Catálogo de servicios y estética">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-rose">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-            </div>
-            <div>
-              <span class="btn-label" style="display:block">Espacio B</span>
-              <span class="btn-sub" style="display:block">Salón de Belleza</span>
-            </div>
-          </a>
-
-          <a class="app-btn horizontal" href="https://menu-lab.github.io/manadadeamigos/" target="_blank" data-title="Manada de Amigos" data-desc="Comunidad, servicios y mascotas">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
-            </div>
-            <div>
-              <span class="btn-label" style="display:block">Manada Amigos</span>
-              <span class="btn-sub" style="display:block">Comunidad &amp; Pets</span>
-            </div>
-          </a>
+      <!-- BOTÓN 2: GAMIFICACIÓN Y RETENCIÓN -->
+      <button type="button" class="master-btn" onclick="openModal('modalGames')">
+        <div class="m-btn-left">
+          <div class="m-icon-3d ic-game">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+          </div>
+          <div class="m-info">
+            <div class="m-title">Gamificación y Retención</div>
+            <div class="m-desc">Juegos interactivos, trivias y descuentos</div>
+          </div>
         </div>
-      </section>
-
-      <!-- BLOQUE 2: GAMIFICACIÓN Y DESCUENTOS -->
-      <section class="category-section">
-        <div class="cat-header">
-          <span class="cat-title"><span class="cat-dot" style="background:#7C3AED"></span>Gamificación &amp; Retención</span>
-          <span class="cat-tag">Premios / Trivia</span>
+        <div class="m-btn-right">
+          <span class="count-pill">3 demos</span>
+          <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
         </div>
-        <div class="grid-3">
-          <a class="app-btn shimmer" href="https://menu-lab.github.io/wokbros/" target="_blank" data-title="Wok Bros Game" data-desc="Juego interactivo para fidelización de clientes">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-violet">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
-            </div>
-            <span class="btn-label">Wok Bros</span>
-            <span class="btn-sub">Juego Marca</span>
-          </a>
+      </button>
 
-          <a class="app-btn" href="https://menu-lab.github.io/thundergamecats/" target="_blank" data-title="ThunderGameCats" data-desc="Juego arcade con puntaje y recompensas">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-            <span class="btn-label">ThunderCats</span>
-            <span class="btn-sub">Juego Arcade</span>
-          </a>
-
-          <a class="app-btn" href="https://menu-lab.github.io/8voAgraduacion/" target="_blank" data-title="Graduación 8° Básico" data-desc="Evento interactivo con trivia de preguntas y respuestas">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-rose">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </div>
-            <span class="btn-label">Graduación 8°</span>
-            <span class="btn-sub">Evento + Trivia</span>
-          </a>
+      <!-- BOTÓN 3: LOGÍSTICA, SEGURIDAD Y GESTIÓN -->
+      <button type="button" class="master-btn" onclick="openModal('modalSafety')">
+        <div class="m-btn-left">
+          <div class="m-icon-3d ic-safety">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div class="m-info">
+            <div class="m-title">Logística, Seguridad y Gestión</div>
+            <div class="m-desc">Planos de piso, protocolos, viajes y condominios</div>
+          </div>
         </div>
-      </section>
-
-      <!-- BLOQUE 3: ORGANIZACIÓN, SEGURIDAD Y LOGÍSTICA -->
-      <section class="category-section">
-        <div class="cat-header">
-          <span class="cat-title"><span class="cat-dot" style="background:#059669"></span>Logística, Seguridad y Gestión</span>
-          <span class="cat-tag">Institucional</span>
+        <div class="m-btn-right">
+          <span class="count-pill">4 demos</span>
+          <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
         </div>
-        <div class="grid-2">
-          <a class="app-btn horizontal" href="https://menu-lab.github.io/camboriu/" target="_blank" data-title="Gira Camboriú" data-desc="Guía de viaje, itinerario y coordinación de grupo">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
-            </div>
-            <div>
-              <span class="btn-label" style="display:block">Gira Camboriú</span>
-              <span class="btn-sub" style="display:block">Guía de Grupos</span>
-            </div>
-          </a>
+      </button>
 
-          <a class="app-btn horizontal" href="https://menu-lab.github.io/PlanoPiloto/" target="_blank" data-title="Planos de Piso" data-desc="Rutas de evacuación y señalética interactiva">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-            </div>
-            <div>
-              <span class="btn-label" style="display:block">Planos de Piso</span>
-              <span class="btn-sub" style="display:block">Rutas &amp; Salidas</span>
-            </div>
-          </a>
-
-          <a class="app-btn horizontal" href="https://qr-store.github.io/inavcaptaller/" target="_blank" data-title="Seguridad INACAP" data-desc="Afiche interactivo de protocolos de seguridad">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <div>
-              <span class="btn-label" style="display:block">Afiche INACAP</span>
-              <span class="btn-sub" style="display:block">Seguridad Taller</span>
-            </div>
-          </a>
-
-          <a class="app-btn horizontal" href="https://menu-lab.github.io/condominiolosolivos/" target="_blank" data-title="Condominio Los Olivos" data-desc="Reglamento y comunicación para residentes">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
-            </div>
-            <div>
-              <span class="btn-label" style="display:block">Los Olivos</span>
-              <span class="btn-sub" style="display:block">Condominio</span>
-            </div>
-          </a>
+      <!-- BOTÓN 4: TRAYECTORIA Y SERVICIOS GRÁFICOS -->
+      <button type="button" class="master-btn shimmer" onclick="openModal('modalBrand')">
+        <div class="m-btn-left">
+          <div class="m-icon-3d ic-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <div class="m-info">
+            <div class="m-title">Trayectoria y Servicios Gráficos</div>
+            <div class="m-desc">Portafolio PDF oficial &amp; Empavonados a Domicilio</div>
+          </div>
         </div>
-      </section>
-
-      <!-- BLOQUE 4: MARCA PROPIA & PORTAFOLIO PDF -->
-      <section class="category-section">
-        <div class="cat-header">
-          <span class="cat-title"><span class="cat-dot" style="background:#0F172A"></span>Trayectoria &amp; Servicios Gráficos</span>
-          <span class="cat-tag">Oficial</span>
+        <div class="m-btn-right">
+          <span class="count-pill">Oficial</span>
+          <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
         </div>
-        <div class="grid-2">
-          <button type="button" class="app-btn horizontal shimmer" id="btnPortfolio" data-title="Portafolio Leonardo Sepúlveda" data-desc="Trayectoria en Stands, Señalética, Volumétrico y Web">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-dark">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            </div>
-            <div>
-              <span class="btn-label" style="display:block">Portafolio PDF</span>
-              <span class="btn-sub" style="display:block">Stands · Señalética</span>
-            </div>
-          </button>
-
-          <a class="app-btn horizontal" href="https://www.facebook.com/empavonadoadomicilio" target="_blank" data-title="Empavonados a Domicilio" data-desc="Gráfica arquitectónica, láminas solares y vitrinas">
-            <svg class="touch-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-            <div class="icon-badge ic-fb">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </div>
-            <div>
-              <span class="btn-label" style="display:block">Empavonados</span>
-              <span class="btn-sub" style="display:block">Facebook Oficial</span>
-            </div>
-          </a>
-        </div>
-      </section>
-
+      </button>
     </div>
 
-    <!-- ================= FOOTER FIJO INFERIOR ================= -->
+    <!-- ================= 4. FOOTER FIJO INFERIOR ================= -->
     <footer class="footer-fixed">
-      <a class="location-pill" href="https://maps.google.com/?q=Chile" target="_blank" title="Ver ubicación en mapa">
+      <a class="location-pill" href="https://maps.google.com/?q=Chile" target="_blank" title="Ver ubicación">
         <div class="pin-box">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
@@ -791,7 +850,7 @@
           </svg>
         </div>
         <div class="loc-info">
-          <span>Ubicación &amp; Cobertura</span>
+          <span>Ubicación</span>
           <strong>Chile</strong>
         </div>
       </a>
@@ -804,93 +863,286 @@
       </a>
     </footer>
 
-    <!-- ================= MODAL QR EXPRESS ================= -->
-    <div class="modal-backdrop" id="qrModal" onclick="closeModals(event)">
+    <!-- ================= MODAL 1: VENTAS, RESERVAS Y SERVICIOS ================= -->
+    <div class="modal-backdrop" id="modalSales" onclick="closeModals(event)">
       <div class="modal-card" onclick="event.stopPropagation()">
         <button class="modal-close" onclick="closeAllModals()">✕</button>
-        <span style="font-size:10px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#2563EB;">Escanea en tu celular</span>
-        <h3 id="qrModalTitle" style="font-size:18px; font-weight:800; margin-top:4px; color:#0F172A;">Demo</h3>
-        <p id="qrModalDesc" style="font-size:12px; color:#64748B; margin-top:4px;"></p>
-        <div class="qr-frame">
-          <img id="qrModalImg" src="" alt="Código QR Demo" />
+        <div class="modal-header">
+          <span class="modal-eyebrow">Categoría 01 · Comercial</span>
+          <h3 class="modal-title">Ventas, Reservas y Servicios</h3>
         </div>
-        <a id="qrModalLink" href="#" target="_blank" class="modal-btn-primary">
-          Abrir enlace aquí mismo ↗
-        </a>
+        <div class="sub-links-list">
+          <a class="sub-link-item" href="https://menu-lab.github.io/turcomania3d/" target="_blank">
+            <div><strong>Turcomania 3D</strong><span>Catálogo con carrito directo a WhatsApp</span></div>
+            <span class="arrow-badge">↗</span>
+          </a>
+          <a class="sub-link-item" href="https://qr-store.github.io/guu/" target="_blank">
+            <div><strong>Guu Ramen</strong><span>Carta gastronómica digital interactiva</span></div>
+            <span class="arrow-badge">↗</span>
+          </a>
+          <a class="sub-link-item" href="https://menu-lab.github.io/vyp/" target="_blank">
+            <div><strong>VYP Abogados</strong><span>Solicitud y agenda de horas de entrevista</span></div>
+            <span class="arrow-badge">↗</span>
+          </a>
+          <a class="sub-link-item" href="https://menu-lab.github.io/espaciob/" target="_blank">
+            <div><strong>Espacio B</strong><span>Menú de servicios para salón de belleza</span></div>
+            <span class="arrow-badge">↗</span>
+          </a>
+          <a class="sub-link-item" href="https://menu-lab.github.io/manadadeamigos/" target="_blank">
+            <div><strong>Manada de Amigos</strong><span>Comunidad, servicios y mundo mascotas</span></div>
+            <span class="arrow-badge">↗</span>
+          </a>
+        </div>
       </div>
     </div>
 
-    <!-- ================= MODAL PORTAFOLIO PDF ================= -->
-    <div class="modal-backdrop" id="portfolioModal" onclick="closeModals(event)">
+    <!-- ================= MODAL 2: GAMIFICACIÓN Y RETENCIÓN ================= -->
+    <div class="modal-backdrop" id="modalGames" onclick="closeModals(event)">
       <div class="modal-card" onclick="event.stopPropagation()">
         <button class="modal-close" onclick="closeAllModals()">✕</button>
-        <span style="font-size:10px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#2563EB;">Diseñador Gráfico Profesional</span>
-        <h3 style="font-size:18px; font-weight:800; margin-top:4px; color:#0F172A;">Leonardo Sepúlveda</h3>
-        <p style="font-size:12px; font-style:italic; color:#475569; margin-top:8px; line-height:1.45;">
+        <div class="modal-header">
+          <span class="modal-eyebrow" style="color:#7C3AED;">Categoría 02 · Interacción</span>
+          <h3 class="modal-title">Gamificación y Retención</h3>
+        </div>
+        <div class="sub-links-list">
+          <a class="sub-link-item" href="https://menu-lab.github.io/wokbros/" target="_blank">
+            <div><strong>Wok Bros Game</strong><span>Juego interactivo de fidelización de clientes</span></div>
+            <span class="arrow-badge" style="color:#7C3AED;">↗</span>
+          </a>
+          <a class="sub-link-item" href="https://menu-lab.github.io/thundergamecats/" target="_blank">
+            <div><strong>ThunderGameCats</strong><span>Juego arcade de acción y puntajes</span></div>
+            <span class="arrow-badge" style="color:#7C3AED;">↗</span>
+          </a>
+          <a class="sub-link-item" href="https://menu-lab.github.io/8voAgraduacion/" target="_blank">
+            <div><strong>Graduación 8° Básico</strong><span>Invitación con trivia de preguntas y respuestas</span></div>
+            <span class="arrow-badge" style="color:#7C3AED;">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODAL 3: LOGÍSTICA, SEGURIDAD Y GESTIÓN ================= -->
+    <div class="modal-backdrop" id="modalSafety" onclick="closeModals(event)">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeAllModals()">✕</button>
+        <div class="modal-header">
+          <span class="modal-eyebrow" style="color:#059669;">Categoría 03 · Institucional</span>
+          <h3 class="modal-title">Logística, Seguridad y Gestión</h3>
+        </div>
+        <div class="sub-links-list">
+          <a class="sub-link-item" href="https://menu-lab.github.io/camboriu/" target="_blank">
+            <div><strong>Gira de Estudio Camboriú</strong><span>Guía de viaje, itinerario y coordinación grupal</span></div>
+            <span class="arrow-badge" style="color:#059669;">↗</span>
+          </a>
+          <a class="sub-link-item" href="https://menu-lab.github.io/PlanoPiloto/" target="_blank">
+            <div><strong>Planos Interactivos de Piso</strong><span>Vías de evacuación, zonas y señalética</span></div>
+            <span class="arrow-badge" style="color:#059669;">↗</span>
+          </a>
+          <a class="sub-link-item" href="https://qr-store.github.io/inavcaptaller/" target="_blank">
+            <div><strong>Afiche Seguridad INACAP</strong><span>Protocolos visuales interactivos de taller</span></div>
+            <span class="arrow-badge" style="color:#059669;">↗</span>
+          </a>
+          <a class="sub-link-item" href="https://menu-lab.github.io/condominiolosolivos/" target="_blank">
+            <div><strong>Condominio Los Olivos</strong><span>Normativa interna y gestión de comunidad</span></div>
+            <span class="arrow-badge" style="color:#059669;">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODAL 4: TRAYECTORIA Y SERVICIOS GRÁFICOS ================= -->
+    <div class="modal-backdrop" id="modalBrand" onclick="closeModals(event)">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeAllModals()">✕</button>
+        <div class="modal-header">
+          <span class="modal-eyebrow">Diseñador Gráfico Profesional</span>
+          <h3 class="modal-title">Leonardo Sepúlveda</h3>
+        </div>
+        <p style="font-size:12px; font-style:italic; color:#475569; line-height:1.45;">
           “¿Qué es el diseño? Es un valor agregado funcional, analítico, creativo y si se puede... bonito, muy bonito.”
         </p>
-        <div class="portfolio-chips">
-          <span class="p-chip">Stands &amp; Espacios (MIM)</span>
-          <span class="p-chip">Señalética (INACAP / UC)</span>
-          <span class="p-chip">Juegos Interactivos</span>
-          <span class="p-chip">Diseño Volumétrico</span>
-          <span class="p-chip">Diseño Editorial &amp; Web</span>
+        <div class="chips-row">
+          <span class="chip">Stands MIM / CMPC</span>
+          <span class="chip">Señalética UC / INACAP</span>
+          <span class="chip">Volumétrico &amp; 3D</span>
+          <span class="chip">Empavonados</span>
         </div>
-        <!-- Sube tu PDF a la misma carpeta con el nombre portafolio.pdf -->
-        <a href="portafolio.pdf" target="_blank" class="modal-btn-primary" style="background:#2563EB;">
-          Abrir Portafolio Completo (PDF) ↗
-        </a>
+        <div class="sub-links-list">
+          <a class="sub-link-item" href="portafolio.pdf" target="_blank" style="background:#EFF6FF; border-color:rgba(37,99,235,0.25);">
+            <div><strong>Ver Portafolio Completo (PDF)</strong><span>Dossier de proyectos corporativos y eventos</span></div>
+            <span class="arrow-badge">PDF</span>
+          </a>
+          <a class="sub-link-item" href="https://www.facebook.com/empavonadoadomicilio" target="_blank">
+            <div><strong>Empavonados a Domicilio</strong><span>Página oficial en Facebook · Gráfica en vidrio</span></div>
+            <span class="arrow-badge">f</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODAL 5: QR MAESTRO (miqr.png) ================= -->
+    <div class="modal-backdrop" id="modalQr" onclick="closeModals(event)">
+      <div class="modal-card" style="text-align:center;" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeAllModals()">✕</button>
+        <span class="modal-eyebrow">Comparte esta Botonera</span>
+        <h3 class="modal-title">Escanea el Portafolio</h3>
+        <p style="font-size:12px; color:#64748B; margin-top:4px;">Apunta con la cámara de tu celular para abrir todos los ejemplos</p>
+        <div class="qr-box">
+          <img src="miqr.png" onerror="this.onerror=null; this.src='miqr_2.png';" alt="Código QR Leonardo Sepúlveda" />
+        </div>
+        <p style="font-size:11px; font-weight:700; color:#334155;">Leonardo Sepúlveda · Diseño &amp; Experiencias Web</p>
       </div>
     </div>
 
   </main>
 
   <script>
-    let currentMode = 'open';
-    const shell = document.getElementById('canvasShell');
-    const qrModal = document.getElementById('qrModal');
-    const portfolioModal = document.getElementById('portfolioModal');
+    /* =========================================================================
+       CONFIGURACIÓN DE ARCHIVOS MULTIMEDIA (Ajusta la cantidad cuando subas más)
+       ========================================================================= */
+    const TOTAL_FONDOS_VIDEO = 4; // Buscará fondo1.mp4, fondo2.mp4, fondo3.mp4, fondo4.mp4
+    const TOTAL_FOTOS_CARRUSEL = 5; // Buscará foto1.jpg, foto2.jpg, foto3.jpg, foto4.jpg, foto5.jpg
 
-    function setMode(mode) {
-      currentMode = mode;
-      document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === mode);
-      });
-      shell.classList.toggle('qr-active', mode === 'qr');
+    /* ================= GESTOR DE VIDEOS DE FONDO ================= */
+    const bgVideo = document.getElementById('bgVideo');
+    const bgLabel = document.getElementById('bgLabel');
+    let currentBgIndex = 1;
+
+    function loadBackgroundVideo(index) {
+      currentBgIndex = index;
+      bgLabel.textContent = 'Fondo ' + index;
+      bgVideo.classList.remove('loaded');
+      bgVideo.src = `fondo${index}.mp4`;
+      bgVideo.load();
     }
 
-    // Interceptar clics cuando está activo el modo "QR Cliente"
-    document.querySelectorAll('.app-btn[href]').forEach(link => {
-      link.addEventListener('click', function(e) {
-        if (currentMode === 'qr') {
-          e.preventDefault();
-          openQrModal(this.dataset.title, this.dataset.desc, this.href);
-        }
-      });
+    bgVideo.addEventListener('loadeddata', () => {
+      bgVideo.classList.add('loaded');
+      bgVideo.play().catch(() => {});
     });
 
-    // Botón Portafolio
-    document.getElementById('btnPortfolio').addEventListener('click', function() {
-      if (currentMode === 'qr') {
-        const pdfUrl = new URL('portafolio.pdf', window.location.href).href;
-        openQrModal('Portafolio Leonardo Sepúlveda', 'Descarga el dossier de proyectos en PDF', pdfUrl);
-      } else {
-        portfolioModal.classList.add('open');
+    // Si un fondo aún no existe en la carpeta, vuelve suavemente al fondo blanco o al Fondo 1
+    bgVideo.addEventListener('error', () => {
+      bgVideo.classList.remove('loaded');
+      if (currentBgIndex > 1) {
+        loadBackgroundVideo(1);
       }
     });
 
-    function openQrModal(title, desc, url) {
-      document.getElementById('qrModalTitle').textContent = title;
-      document.getElementById('qrModalDesc').textContent = desc;
-      document.getElementById('qrModalLink').href = url;
-      document.getElementById('qrModalImg').src =
-        'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(url);
-      qrModal.classList.add('open');
+    document.getElementById('btnCycleBg').addEventListener('click', () => {
+      const next = currentBgIndex >= TOTAL_FONDOS_VIDEO ? 1 : currentBgIndex + 1;
+      loadBackgroundVideo(next);
+    });
+
+    // Cargar fondo1.mp4 al iniciar (si no existe aún, mantiene el fondo blanco #FFFFFF)
+    loadBackgroundVideo(1);
+
+    /* ================= GESTOR DEL CARRUSEL DE FOTOS ================= */
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    let activeSlides = [];
+    let currentSlide = 0;
+    let carouselTimer = null;
+
+    function initCarousel() {
+      let checked = 0;
+      for (let i = 1; i <= TOTAL_FOTOS_CARRUSEL; i++) {
+        const img = new Image();
+        const src = `foto${i}.jpg`;
+        img.onload = () => {
+          activeSlides.push({ index: i, src });
+          checked++;
+          if (checked === TOTAL_FOTOS_CARRUSEL) renderCarousel();
+        };
+        img.onerror = () => {
+          checked++;
+          if (checked === TOTAL_FOTOS_CARRUSEL) renderCarousel();
+        };
+        img.src = src;
+      }
+    }
+
+    function renderCarousel() {
+      activeSlides.sort((a, b) => a.index - b.index);
+      track.innerHTML = '';
+      dotsContainer.innerHTML = '';
+
+      if (activeSlides.length === 0) {
+        // Placeholder elegante mientras subes foto1.jpg, foto2.jpg...
+        track.innerHTML = `
+          <div class="carousel-slide">
+            <div class="slide-placeholder">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span>Espacio listo para foto1.jpg · foto2.jpg</span>
+            </div>
+          </div>`;
+        dotsContainer.style.display = 'none';
+        return;
+      }
+
+      dotsContainer.style.display = activeSlides.length > 1 ? 'flex' : 'none';
+
+      activeSlides.forEach((item, idx) => {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
+        slide.innerHTML = `<img src="${item.src}" alt="Proyecto ${item.index}">`;
+        track.appendChild(slide);
+
+        const dot = document.createElement('button');
+        dot.className = 'c-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Foto ${idx + 1}`);
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+
+      if (activeSlides.length > 1) {
+        startAutoSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      if (activeSlides.length === 0) return;
+      currentSlide = (idx + activeSlides.length) % activeSlides.length;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.c-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function startAutoSlide() {
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => goToSlide(currentSlide + 1), 3800);
+    }
+
+    // Soporte deslizar con el dedo en el carrusel
+    let touchStartX = 0;
+    const carouselEl = document.getElementById('photoCarousel');
+    carouselEl.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+      clearInterval(carouselTimer);
+    }, { passive: true });
+
+    carouselEl.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 35) {
+        goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+      }
+      if (activeSlides.length > 1) startAutoSlide();
+    }, { passive: true });
+
+    initCarousel();
+
+    /* ================= CONTROL DE MODALES ================= */
+    function openModal(id) {
+      closeAllModals();
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
     }
 
     function closeAllModals() {
-      qrModal.classList.remove('open');
-      portfolioModal.classList.remove('open');
+      document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
     }
 
     function closeModals(e) {
